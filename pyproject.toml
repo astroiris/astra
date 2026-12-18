@@ -1,0 +1,105 @@
+# ============================================================
+# ASTRA - Astronomical Software Toolkit for Research and Analysis
+# 天文研究与分析软件工具集
+# ============================================================
+
+
+# ============================================================
+# 1. Build System | 构建系统
+# 指定将 Python 源代码构建为标准安装包所需要的工具
+# ============================================================
+
+[build-system]
+
+# Build dependencies | 构建依赖
+# 构建项目时需要 setuptools，最低版本为 68
+requires = ["setuptools>=68"]
+
+# Build backend | 构建后端
+# 指定使用 setuptools 提供的构建接口
+build-backend = "setuptools.build_meta"
+
+
+# ============================================================
+# 2. Project Metadata | 项目元数据
+# 定义软件包的基本信息和运行环境要求
+# ============================================================
+
+[project]
+
+# Distribution name | 软件包发行名称
+# pip 用于识别和管理软件包的名称
+# Python 中仍然使用 import astra
+name = "astroiris-astra"
+
+# Version | 软件版本号
+# MAJOR.MINOR.PATCH（主版本号.次版本号.修订版本号）
+# 0.x.x 表示当前处于早期开发阶段
+version = "0.1.0"
+
+# Description | 项目简短介绍
+# 可通过 pip show astroiris-astra 查看
+description = "Astronomical Software Toolkit for Research and Analysis"
+
+# README | 项目详细说明文档
+# 路径相对于当前 pyproject.toml 文件
+readme = "README.md"
+
+# Python requirement | Python 版本要求
+# 仅允许安装在 Python 3.10 及以上版本的环境中
+requires-python = ">=3.10"
+
+# Authors | 项目作者
+authors = [
+    {name = "AstroIris"}
+]
+
+# Keywords | 项目关键词
+# 用于软件包分类与检索
+keywords = [
+    "astronomy",             # 天文学
+    "photometry",            # 测光
+    "visualization",         # 数据可视化
+    "scientific-computing"   # 科学计算
+]
+
+
+# ============================================================
+# 3. Runtime Dependencies | 运行依赖
+# 以下配置仍属于 [project] 区块
+# 安装 Astra 时，pip 会自动检查并安装所需的软件包
+# ============================================================
+
+dependencies = [
+    "numpy",        # 数值计算与数组处理
+    "matplotlib",   # 科学绘图
+    "scipy",        # 科学计算与统计分析
+    "seaborn"       # 统计数据可视化
+]
+
+
+# ============================================================
+# 4. Optional Dependencies | 可选依赖
+# 普通用户默认不安装，仅在指定额外功能时安装
+# ============================================================
+
+[project.optional-dependencies]
+
+# Development tools | 开发工具
+# 安装命令：python -m pip install -e ".[dev]"
+dev = [
+    "pytest"        # 自动化测试框架
+]
+
+
+# ============================================================
+# 5. Package Discovery | Python 包自动发现
+# 告诉 setuptools 应当从哪里寻找需要安装的 Python 包
+# ============================================================
+
+[tool.setuptools.packages.find]
+
+# Source directory | 源代码搜索目录
+# 从 src/ 目录下自动寻找 Python 包及其子包
+# src/astra/ 对应 import astra
+where = ["src"]
