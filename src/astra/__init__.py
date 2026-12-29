@@ -6,6 +6,8 @@ ASTRA - Astronomical Software Toolkit for Research and Analysis
 
 from importlib.metadata import version
 
+from . import plotting as plot
+
 
 # ============================================================
 # Package Metadata | 软件包元数据

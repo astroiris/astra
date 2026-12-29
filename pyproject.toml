@@ -72,9 +72,10 @@ keywords = [
 
 dependencies = [
     "numpy",        # 数值计算与数组处理
-    "matplotlib",   # 科学绘图
+    "matplotlib>=3.7",  # Per-figure export settings | 单图导出设置
     "scipy",        # 科学计算与统计分析
-    "seaborn"       # 统计数据可视化
+    "seaborn",      # 统计数据可视化
+    "rich>=13",  # Terminal rendering | 终端渲染
 ]
 
 
