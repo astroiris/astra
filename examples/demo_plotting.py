@@ -42,7 +42,7 @@ def lightcurve(ax, title, depth, color, seed=42, *, legend=True):
 
 def draw_j_band():
     fig, ax = plt.subplots()
-    lightcurve(ax, "(a) J band", 0.10, "#07857d")
+    lightcurve(ax, "J band", 0.10, "#07857d")
     ax.set_ylabel("Relative flux")
     return fig
 
@@ -70,8 +70,8 @@ def analysis():
 @ast.plot.paper(column=2, panels=(1, 2), ratio=2.4)
 def pair():
     fig, (left, right) = ast.plot.subplots(sharey=True)
-    lightcurve(left, "(a) J band", 0.10, "#07857d")
-    lightcurve(right, "(b) H band", 0.085, "#c15b28", seed=43)
+    lightcurve(left, "J band", 0.10, "#07857d")
+    lightcurve(right, "H band", 0.085, "#c15b28", seed=43)
     left.set_ylabel("Relative flux")
     return fig
 
@@ -83,7 +83,8 @@ def grid():
     bands = ("g", "r", "i", "z", "J", "H")
     colors = ("#2178ad", "#007d81", "#538239", "#b9790b", "#c15b28", "#93486d")
     for i, (ax, band, color) in enumerate(zip(axes.flat, bands, colors)):
-        title = f"({chr(97 + i)}) {band} band"
+        # Automatic labels | 只写波段名，Astra 根据行列位置添加 (a)、(b) 等编号
+        title = f"{band} band"
         lightcurve(ax, title, 0.104 - 0.006 * i, color, seed=42 + i, legend=i == 0)
         ax.label_outer()
     for ax in axes.flat[len(bands):]:

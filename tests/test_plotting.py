@@ -198,6 +198,7 @@ def test_independent_exports_after_nested_styles():
         {"column": 3}, {"panels": 0}, {"panels": 1.5}, {"ratio": 0},
         {"fontsize": -1}, {"alpha": 1.5}, {"dpi": float("nan")},
         {"font": "Astra Missing Font"},
+        {"panel_labels": "false"},
     ],
 )
 def test_invalid_options(options):
@@ -232,3 +233,73 @@ def test_screen_styles(style, figsize, pts, preview, dpi):
     with Image.open(output) as image:
         assert image.size == tuple(round(side * dpi) for side in figsize)
         assert image.info["dpi"][0] == pytest.approx(dpi, abs=0.02)
+
+
+def test_panel_labels_follow_row_order_and_preserve_titles():
+    @ast.plot.paper(column=2, panels=(2, 3))
+    def draw():
+        fig, axes = ast.plot.subplots()
+        title = axes[0, 0].set_title("J band", fontsize=10, fontweight="bold")
+        axes[1, 0].set_title("H band")
+        return fig, axes, title
+
+    expected = ["(a) J band", "(b)", "(c)", "(d) H band", "(e)", "(f)"]
+    fig, axes, title = draw()
+    assert [ax.get_title(loc="left") for ax in axes.flat] == expected
+    assert title.get_fontsize() == 10
+    assert title.get_fontweight() == "bold"
+
+    # Repeated saves and function calls | 重复保存不叠加编号，新图重新从 (a) 开始
+    for _ in range(2):
+        fig.savefig(BytesIO(), dpi=90)
+    assert [ax.get_title(loc="left") for ax in axes.flat] == expected
+    _, other, _ = draw()
+    assert [ax.get_title(loc="left") for ax in other.flat] == expected
+
+
+def test_existing_panel_label_is_not_duplicated():
+    with ast.plot.paper(column=2, panels=(1, 2)):
+        _, (left, right) = ast.plot.subplots()
+        left.set_title("(a) J band")
+        right.set_title("（b）H band")
+    assert left.get_title(loc="left") == "(a) J band"
+    assert right.get_title(loc="left") == "（b）H band"
+
+
+def test_panel_labels_use_slot_not_creation_order():
+    with ast.plot.paper(column=2, panels=(7, 4)):
+        fig = plt.figure()
+        last = fig.add_subplot(7, 4, 27)
+        previous = fig.add_subplot(7, 4, 26)
+        first = fig.add_subplot(7, 4, 1)
+        first.set_visible(False)
+    assert previous.get_title(loc="left") == "(z)"
+    assert last.get_title(loc="left") == "(aa)"
+
+
+def test_panel_labels_ignore_auxiliary_axes():
+    with ast.plot.paper(column=2, panels=(1, 2)):
+        fig, (left, right) = plt.subplots(1, 2)
+        twin = left.twinx()
+        bar = fig.colorbar(right.imshow([[1, 2], [3, 4]]), ax=right)
+        right.set_title("Old")
+        right.set_title("New")
+    assert left.get_title(loc="left") == "(a)"
+    assert right.get_title(loc="left") == "(b) New"
+    assert twin.get_title(loc="left") == bar.ax.get_title(loc="left") == ""
+
+
+@pytest.mark.parametrize(
+    "options, expected",
+    [
+        ({}, ["Flux"]),
+        ({"panel_labels": True}, ["(a) Flux"]),
+        ({"panels": (2, 1), "panel_labels": False}, ["Flux", "Flux"]),
+    ],
+)
+def test_panel_label_options(options, expected):
+    with ast.plot.paper(**options):
+        _, axes = ast.plot.subplots(squeeze=False)
+        for ax in axes.flat:
+            ax.set_title("Flux")
+    assert [ax.get_title(loc="left") for ax in axes.flat] == expected
