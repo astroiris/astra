@@ -15,20 +15,26 @@ ASTRA — Astronomical Software Toolkit for Research and Analysis.  A python pac
 
 新增 [document.md](document.md)，收录安装步骤、可独立运行的代码示例和常用参数说明。
 
-👍 2026-12-29 23:46:38
+⭐ 2026-12-29 23:46:38
+
+---
 
 ### 进度条与科研绘图
 
 - 在循环中使用 `progress()`，或在函数定义上方加一次 `@progress`，即可查看任务进度、预计结束时间和总耗时。
 - 新增 `paper`、`pre` 和 `analyze` 三种绘图模式。论文图支持单栏、双栏及多行多列布局，可按子图宽度调整字号。
 
-👍 2026-12-29 23:26:56
+⭐ 2026-12-29 23:26:56
+
+---
 
 ### 写下 First Memory
 
 在项目首页写下 Iris 和 Astra 相遇的故事，原文保留在[页末](#first-memory)。
 
-👍 2026-12-19 09:22:08
+⭐ 2026-12-19 09:22:08
+
+---
 
 ### 建立 Python 包
 
@@ -36,13 +42,15 @@ ASTRA — Astronomical Software Toolkit for Research and Analysis.  A python pac
 
 > Hello, Iris. Welcome to ASTRA.
 
-👍 2026-12-19 00:49:15
+⭐ 2026-12-19 00:49:15
+
+---
 
 ### ASTRA 启程
 
 创建代码仓库，写下 ASTRA 的全称和项目介绍，采用 MIT 许可证。
 
-👍 2026-12-18 22:02:18
+⭐ 2026-12-18 22:02:18
 
 ---
 
